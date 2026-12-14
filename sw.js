@@ -1,5 +1,5 @@
 // Elos Community — cache v1. Ao mudar arquivos, subir a versão.
-const CACHE = 'elos-v1';
+const CACHE = 'elos-v2';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'logo-elos.jpg', 'simbolo-e.jpg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

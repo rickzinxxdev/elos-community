@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Elos Community</title>
+<title>Elos Community — Recife</title>
 <meta name="theme-color" content="#05050a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -13,7 +13,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Elos">
 <meta name="description" content="Elos Community — comunidade de tecnologia do Recife. Eventos, workshops e Elos nas Escolas.">
-
+<meta property="og:title" content="Elos Community — Recife">
+<meta property="og:description" content="Tecnologia, IA e comunidade no Recife. Meetups, workshops e palestras em escolas.">
+<meta property="og:image" content="logo-elos.jpg">
+<meta property="og:type" content="website">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   :root{
@@ -46,7 +49,7 @@
   .logo img{ width:38px; height:38px; border-radius:11px; object-fit:cover; }
   .logo b{ font-size:17px; font-weight:700; letter-spacing:-.2px; }
   .logo small{ display:block; color:var(--muted); font-size:11px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; margin-top:1px; }
-  .avatar{ width:36px; height:36px; border-radius:50%; background:linear-gradient(140deg,var(--blue),var(--violet)); color:#fff; display:grid; place-items:center; font-weight:700; font-size:15px; }
+  .avatar{ width:36px; height:36px; border-radius:50%; background:linear-gradient(140deg,var(--blue),var(--violet)); color:#fff; display:grid; place-items:center; font-weight:700; font-size:15px; border:0; cursor:pointer; font-family:inherit; }
   main{ padding:10px 20px 0; }
   .screen{ display:none; }
   .screen.active{ display:block; }
@@ -70,7 +73,7 @@
   .tag{ display:inline-block; background:rgba(255,255,255,.92); color:#0a0a14; font-size:11px; font-weight:800; letter-spacing:.5px; padding:5px 11px; border-radius:999px; text-transform:uppercase; }
   .hero h2{ font-size:24px; font-weight:800; line-height:1.16; letter-spacing:-.5px; margin:13px 0 8px; }
   .hero p{ font-size:14px; color:rgba(245,245,247,.85); line-height:1.5; }
-  .hero .meta{ display:flex; gap:16px; margin-top:15px; font-size:13.5px; font-weight:600; }
+  .hero .meta{ display:flex; gap:16px; margin-top:15px; font-size:13.5px; font-weight:600; flex-wrap:wrap; }
   .btn{
     display:inline-block; margin-top:18px; background:#fff; color:#0a0a14;
     font-weight:700; font-size:15px; letter-spacing:-.1px; padding:13px 24px;
@@ -80,6 +83,7 @@
   .btn:active{ transform:scale(.96); opacity:.85; }
   .btn.blue{ background:linear-gradient(135deg,var(--blue),var(--violet)); color:#fff; box-shadow:0 10px 26px rgba(70,70,255,.4); }
   .btn.ghost{ background:rgba(255,255,255,.08); color:var(--ink); border:1px solid var(--line); }
+  .btn.block{ display:block; width:100%; text-align:center; }
   .section{ display:flex; align-items:baseline; justify-content:space-between; margin:28px 2px 12px; }
   .section h3{ font-size:20px; font-weight:800; letter-spacing:-.4px; }
   .section a{ color:var(--blue2); font-size:14px; font-weight:600; text-decoration:none; }
@@ -88,6 +92,7 @@
     -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
     transition:transform .18s var(--spring);
   }
+  button.card{ width:100%; text-align:left; color:var(--ink); font-family:inherit; cursor:pointer; }
   .card:active{ transform:scale(.985); }
   .event{ display:flex; gap:15px; align-items:flex-start; }
   .datebox{ min-width:56px; text-align:center; background:linear-gradient(150deg, rgba(46,75,255,.32), rgba(122,60,255,.32)); border:1px solid rgba(120,140,255,.35); border-radius:16px; padding:10px 0 8px; }
@@ -102,7 +107,7 @@
   .stack{ display:grid; gap:12px; }
   .stats{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
   .stat{ background:var(--card); border:1px solid var(--line); border-radius:24px; padding:17px 8px; text-align:center; -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
-  .stat b{ font-size:22px; font-weight:800; letter-spacing:-.5px; }
+  .stat b{ font-size:19px; font-weight:800; letter-spacing:-.4px; }
   .stat span{ display:block; color:var(--muted); font-size:11.5px; margin-top:3px; line-height:1.3; }
   .chips{ display:flex; gap:8px; margin:18px -20px 2px; padding:2px 20px 6px; overflow-x:auto; scrollbar-width:none; }
   .chips::-webkit-scrollbar{ display:none; }
@@ -123,9 +128,10 @@
   .ticket h3{ font-size:21px; font-weight:800; letter-spacing:-.4px; margin:15px 0 7px; line-height:1.22; }
   .ticket p{ font-size:14px; color:rgba(245,245,247,.88); line-height:1.6; }
   .dash{ border-top:2px dashed rgba(255,255,255,.28); margin:22px -24px 0; }
-  .qr{ width:132px; height:132px; background:#fff; border-radius:20px; margin:22px auto 8px; padding:13px; }
+  .qr{ width:150px; height:150px; background:#fff; border-radius:20px; margin:22px auto 8px; padding:12px; display:grid; place-items:center; }
   .qr svg{ width:100%; height:100%; }
   .ticket .code{ text-align:center; font-size:12px; letter-spacing:2.5px; color:rgba(245,245,247,.75); font-weight:700; }
+  .ticket .cancel{ display:block; margin:16px auto 0; background:none; border:0; color:rgba(255,120,120,.9); font-size:13.5px; font-weight:600; cursor:pointer; font-family:inherit; }
   .empty{ text-align:center; padding:30px 22px; color:var(--muted); font-size:14.5px; line-height:1.5; }
   .empty b{ color:var(--ink); display:block; font-size:17px; font-weight:800; letter-spacing:-.3px; margin-bottom:6px; }
   .profile{ display:flex; gap:16px; align-items:center; }
@@ -133,9 +139,15 @@
   .profile h2{ font-size:21px; font-weight:800; letter-spacing:-.4px; }
   .profile p{ color:var(--muted); font-size:13.5px; margin-top:3px; }
   .menu{ background:var(--card); border:1px solid var(--line); border-radius:24px; overflow:hidden; -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
-  .menu div{ display:flex; justify-content:space-between; align-items:center; padding:16px 17px; font-size:15.5px; font-weight:600; letter-spacing:-.15px; border-bottom:1px solid rgba(255,255,255,.06); transition:background .15s; }
-  .menu div:active{ background:rgba(255,255,255,.07); }
-  .menu div:last-child{ border-bottom:0; }
+  .menu button, .menu a{
+    display:flex; justify-content:space-between; align-items:center; width:100%;
+    padding:16px 17px; font-size:15.5px; font-weight:600; letter-spacing:-.15px;
+    border:0; border-bottom:1px solid rgba(255,255,255,.06);
+    background:none; color:var(--ink); font-family:inherit; cursor:pointer; text-decoration:none;
+    transition:background .15s; text-align:left;
+  }
+  .menu button:active, .menu a:active{ background:rgba(255,255,255,.07); }
+  .menu > *:last-child{ border-bottom:0; }
   .menu span{ color:var(--muted); font-weight:400; font-size:17px; }
   nav{
     position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom));
@@ -155,6 +167,54 @@
   nav button svg{ width:23px; height:23px; }
   nav button:active{ transform:scale(.92); }
   nav button.on{ color:#fff; background:linear-gradient(135deg, rgba(46,75,255,.85), rgba(122,60,255,.85)); box-shadow:0 8px 20px rgba(70,70,255,.45); }
+  .scrim{
+    position:fixed; inset:0; z-index:40; background:rgba(0,0,0,.55);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .scrim.open{ opacity:1; pointer-events:auto; }
+  .sheet{
+    position:fixed; left:50%; bottom:0; z-index:41;
+    width:min(430px,100%); max-height:92dvh; overflow-y:auto;
+    transform:translate(-50%,105%);
+    transition:transform .5s var(--spring);
+    background:rgba(24,24,38,.92);
+    -webkit-backdrop-filter:blur(30px) saturate(170%); backdrop-filter:blur(30px) saturate(170%);
+    border:1px solid rgba(255,255,255,.13); border-bottom:0;
+    border-radius:30px 30px 0 0;
+    padding:12px 22px calc(26px + env(safe-area-inset-bottom));
+    box-shadow:0 -20px 60px rgba(0,0,0,.55);
+  }
+  .sheet.open{ transform:translate(-50%,0); }
+  .grab{ width:40px; height:5px; border-radius:99px; background:rgba(255,255,255,.28); margin:2px auto 18px; }
+  .sheet h2{ font-size:24px; font-weight:800; letter-spacing:-.5px; line-height:1.18; }
+  .sheet .desc{ color:rgba(245,245,247,.85); font-size:14.5px; line-height:1.6; margin-top:12px; }
+  .infolist{ margin-top:18px; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .infolist div{ display:flex; justify-content:space-between; gap:16px; padding:13px 16px; font-size:14px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .infolist div:last-child{ border-bottom:0; }
+  .infolist b{ font-weight:600; color:var(--muted); }
+  .infolist span{ font-weight:600; text-align:right; }
+  .field{ margin-top:14px; }
+  .field label{ display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:7px; }
+  .field input{
+    width:100%; padding:15px 16px; font-size:16px; font-family:inherit; color:var(--ink);
+    background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:16px; outline:none;
+    transition:border-color .2s, background .2s;
+  }
+  .field input:focus{ border-color:var(--blue2); background:rgba(94,123,255,.1); }
+  .field input.erro{ border-color:rgba(255,100,100,.8); }
+  .field .msg{ display:none; color:#ff8a8a; font-size:12.5px; margin-top:6px; font-weight:600; }
+  .field input.erro + .msg{ display:block; }
+  .toast{
+    position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); z-index:50;
+    transform:translate(-50%,20px); opacity:0; pointer-events:none;
+    background:rgba(34,34,52,.92); color:#fff; font-size:14px; font-weight:600;
+    padding:13px 20px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+    box-shadow:0 16px 40px rgba(0,0,0,.5); max-width:calc(100% - 40px); text-align:center;
+    transition:transform .45s var(--spring), opacity .3s;
+  }
+  .toast.show{ transform:translate(-50%,0); opacity:1; }
   @media (prefers-reduced-motion: reduce){
     .screen.active > *{ animation:none; }
     *{ transition:none !important; }
@@ -168,151 +228,92 @@
       <img src="simbolo-e.jpg" alt="Elos">
       <div><b>Elos</b><small>Community · Recife</small></div>
     </div>
-    <div class="avatar">R</div>
+    <button class="avatar" id="headerAvatar" onclick="go('conta')" aria-label="Minha conta">R</button>
   </header>
 
   <main>
-    <!-- INÍCIO -->
     <section class="screen active" id="s-inicio">
-      <h1>Fala, Rick</h1>
+      <h1 id="saudacao">Fala 👋</h1>
       <p class="sub">Tecnologia, IA e comunidade no Recife, feita por quem é daqui.</p>
 
       <div class="hero">
         <img class="bg" src="logo-elos.jpg" alt="">
         <div class="veil"></div>
         <div class="content">
-          <span class="tag">Próximo evento</span>
+          <span class="tag">Comunidade nascendo</span>
           <h2>Meetup Elos #1: IA na prática pra quem tá começando</h2>
           <p>Como usar inteligência artificial pra criar, trabalhar e tirar ideia do papel, sem precisar ser expert.</p>
-          <div class="meta"><span>📅 Sáb, 16 jan · 14h</span><span>📍 Recife, PE</span></div>
-          <button class="btn" onclick="go('eventos')">Garantir meu lugar</button>
+          <div class="meta"><span>📅 Data em breve</span><span>📍 Recife, PE</span></div>
+          <button class="btn" onclick="abrirEvento('meetup-1')">Quero participar</button>
         </div>
       </div>
 
       <div class="section"><h3>A comunidade</h3></div>
       <div class="stats">
-        <div class="stat"><b>128</b><span>membros</span></div>
-        <div class="stat"><b>6</b><span>eventos feitos</span></div>
-        <div class="stat"><b>4</b><span>escolas visitadas</span></div>
+        <div class="stat"><b>Recife</b><span>feita aqui, pra daqui</span></div>
+        <div class="stat"><b>IA</b><span>na prática, sem enrolação</span></div>
+        <div class="stat"><b>Escolas</b><span>projeto social</span></div>
       </div>
 
       <div class="section"><h3>Elos nas Escolas</h3><a href="#" onclick="go('eventos');return false">Ver agenda</a></div>
-      <div class="card event">
-        <div class="datebox"><b>20</b><span>jan</span></div>
+      <button class="card event" onclick="abrirEvento('escolas')">
+        <div class="datebox"><b>✦</b><span>em breve</span></div>
         <div>
-          <h4>Palestra: programação e IA pra alunos do ensino médio</h4>
-          <p class="where">Escola parceira · Recife, PE · 9h</p>
+          <h4>Palestras de programação e IA em escolas e bairros</h4>
+          <p class="where">Estamos buscando a primeira escola parceira em Recife.</p>
           <span class="pill school">Projeto social · grátis</span>
         </div>
-      </div>
+      </button>
+
+      <div class="section"><h3>Próximos eventos</h3><a href="#" onclick="go('eventos');return false">Ver todos</a></div>
+      <div class="stack" id="inicioEventos"></div>
     </section>
 
-    <!-- EVENTOS -->
     <section class="screen" id="s-eventos">
       <h1>Eventos</h1>
       <p class="sub">Meetups, workshops e palestras da Elos. Chega junto.</p>
-      <div class="chips">
-        <button class="chip on">Todos</button>
-        <button class="chip">Meetups</button>
-        <button class="chip">Workshops</button>
-        <button class="chip">Nas Escolas</button>
+      <div class="chips" id="chips">
+        <button class="chip on" data-f="todos">Todos</button>
+        <button class="chip" data-f="meetup">Meetups</button>
+        <button class="chip" data-f="workshop">Workshops</button>
+        <button class="chip" data-f="escola">Nas Escolas</button>
       </div>
-      <div class="stack" style="margin-top:12px">
-        <div class="card event">
-          <div class="datebox"><b>16</b><span>jan</span></div>
-          <div>
-            <h4>Meetup Elos #1: IA na prática pra quem tá começando</h4>
-            <p class="where">Sábado · 14h às 17h<br>Coworking parceiro · Recife, PE</p>
-            <span class="pill free">Grátis · 42 confirmados</span>
-          </div>
-        </div>
-        <div class="card event">
-          <div class="datebox"><b>20</b><span>jan</span></div>
-          <div>
-            <h4>Elos nas Escolas: programação e IA</h4>
-            <p class="where">Quarta · 9h<br>Escola parceira · Recife, PE</p>
-            <span class="pill school">Projeto social</span>
-          </div>
-        </div>
-        <div class="card event">
-          <div class="datebox"><b>06</b><span>fev</span></div>
-          <div>
-            <h4>Workshop: crie seu primeiro app com IA</h4>
-            <p class="where">Sábado · 9h às 13h · turma de 20<br>Recife, PE</p>
-            <span class="pill paid">R$ 67 · meia R$ 33,50</span>
-          </div>
-        </div>
-        <div class="card event">
-          <div class="datebox"><b>27</b><span>fev</span></div>
-          <div>
-            <h4>Meetup Elos #2: tendências de IA e carreiras em tech</h4>
-            <p class="where">Sábado · 14h às 17h<br>Recife, PE</p>
-            <span class="pill free">Grátis</span>
-          </div>
-        </div>
-      </div>
+      <div class="stack" id="listaEventos" style="margin-top:12px"></div>
     </section>
 
-    <!-- INGRESSOS -->
     <section class="screen" id="s-ingressos">
       <h1>Meus ingressos</h1>
       <p class="sub">Mostra o código na entrada do evento.</p>
       <div style="height:20px"></div>
-      <div class="ticket">
-        <span class="tag">Confirmado</span>
-        <h3>Meetup Elos #1: IA na prática</h3>
-        <p>Sábado, 16 de janeiro · 14h<br>Coworking parceiro · Recife, PE<br>Rick · entrada gratuita</p>
-        <div class="dash"></div>
-        <div class="qr">
-          <svg viewBox="0 0 100 100" fill="#0a0a14">
-            <rect x="0" y="0" width="28" height="28" rx="4"/><rect x="72" y="0" width="28" height="28" rx="4"/><rect x="0" y="72" width="28" height="28" rx="4"/>
-            <rect x="7" y="7" width="14" height="14" rx="2" fill="#fff"/><rect x="79" y="7" width="14" height="14" rx="2" fill="#fff"/><rect x="7" y="79" width="14" height="14" rx="2" fill="#fff"/>
-            <rect x="11" y="11" width="6" height="6"/><rect x="83" y="11" width="6" height="6"/><rect x="11" y="83" width="6" height="6"/>
-            <rect x="38" y="4" width="8" height="8"/><rect x="54" y="12" width="8" height="8"/><rect x="38" y="20" width="8" height="8"/><rect x="62" y="28" width="8" height="8"/>
-            <rect x="4" y="38" width="8" height="8"/><rect x="20" y="46" width="8" height="8"/><rect x="38" y="38" width="8" height="8"/><rect x="54" y="46" width="8" height="8"/>
-            <rect x="70" y="38" width="8" height="8"/><rect x="86" y="46" width="8" height="8"/><rect x="46" y="62" width="8" height="8"/><rect x="62" y="70" width="8" height="8"/>
-            <rect x="38" y="78" width="8" height="8"/><rect x="54" y="86" width="8" height="8"/><rect x="78" y="78" width="8" height="8"/><rect x="88" y="88" width="8" height="8"/>
-            <rect x="70" y="54" width="8" height="8"/><rect x="28" y="62" width="8" height="8"/><rect x="86" y="62" width="8" height="8"/>
-          </svg>
-        </div>
-        <div class="code">ELOS-2027-0042</div>
-      </div>
-      <div style="height:14px"></div>
-      <div class="card empty">
-        <b>Quer ir a mais eventos?</b>
-        Workshop de fevereiro já tá com inscrições abertas.
-        <br><button class="btn blue" onclick="go('eventos')">Ver eventos</button>
-      </div>
+      <div class="stack" id="listaIngressos"></div>
     </section>
 
-    <!-- CONTA -->
     <section class="screen" id="s-conta">
       <h1>Minha conta</h1>
       <div style="height:20px"></div>
       <div class="card profile">
-        <div class="avatar">R</div>
+        <div class="avatar" id="contaAvatar">R</div>
         <div>
-          <h2>Rick</h2>
-          <p>@rickzinxx.dev · Recife, PE</p>
+          <h2 id="contaNome">Rick</h2>
+          <p id="contaSub">@rickzinxx.dev · Recife, PE</p>
           <span class="pill paid">Fundador · membro desde 2026</span>
         </div>
       </div>
       <div style="height:14px"></div>
       <div class="stats">
-        <div class="stat"><b>6</b><span>eventos</span></div>
-        <div class="stat"><b>4</b><span>palestras</span></div>
-        <div class="stat"><b>128</b><span>conexões</span></div>
+        <div class="stat"><b id="statIngressos">0</b><span>inscrições</span></div>
+        <div class="stat"><b id="statEventos">4</b><span>eventos na agenda</span></div>
+        <div class="stat"><b>2026</b><span>ano de nascimento</span></div>
       </div>
       <div class="section"><h3>Conta</h3></div>
       <div class="menu">
-        <div>Editar perfil <span>›</span></div>
-        <div>Meus eventos <span>›</span></div>
-        <div>Certificados <span>›</span></div>
-        <div>Notificações <span>›</span></div>
-        <div>Ser apoiador da Elos <span>›</span></div>
+        <button onclick="abrirPerfil()">Editar perfil <span>›</span></button>
+        <button onclick="go('ingressos')">Meus ingressos <span>›</span></button>
+        <button onclick="compartilharApp()">Convidar amigos <span>›</span></button>
+        <a href="https://www.instagram.com/eloscommunity/" target="_blank" rel="noopener">Instagram da Elos <span>›</span></a>
+        <button onclick="abrirSobre()">Sobre a Elos <span>›</span></button>
       </div>
-      <div style="height:16px"></div>
-      <button class="btn ghost" style="width:100%; margin-top:0">Sair</button>
+      <p class="sub" style="text-align:center; margin-top:22px; font-size:12.5px">Elos Community · Recife, PE<br>Feita por quem é daqui.</p>
     </section>
   </main>
 
@@ -335,21 +336,355 @@
     </button>
   </nav>
 </div>
+
+<div class="scrim" id="scrim" onclick="fecharFolhas()"></div>
+
+<div class="sheet" id="sheetEvento" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <span class="tag" id="evTag">Evento</span>
+  <h2 id="evTitulo" style="margin-top:14px"></h2>
+  <p class="desc" id="evDesc"></p>
+  <div class="infolist">
+    <div><b>Data</b><span id="evData"></span></div>
+    <div><b>Local</b><span id="evLocal"></span></div>
+    <div><b>Entrada</b><span id="evPreco"></span></div>
+  </div>
+  <button class="btn blue block" id="evBotao" style="margin-top:22px"></button>
+  <button class="btn ghost block" id="evCompartilhar" style="margin-top:10px">Compartilhar evento</button>
+</div>
+
+<div class="sheet" id="sheetInscricao" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h2 id="insTitulo">Inscrição</h2>
+  <p class="desc" id="insDesc"></p>
+  <form id="formInscricao" novalidate>
+    <div class="field">
+      <label for="fNome">Seu nome</label>
+      <input id="fNome" type="text" autocomplete="name" placeholder="Como te chamam?">
+      <div class="msg">Escreve teu nome pra gente te reconhecer na entrada.</div>
+    </div>
+    <div class="field">
+      <label for="fEmail">E-mail</label>
+      <input id="fEmail" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+      <div class="msg">Esse e-mail não parece válido.</div>
+    </div>
+    <div class="field">
+      <label for="fWhats">WhatsApp (com DDD)</label>
+      <input id="fWhats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(81) 90000-0000">
+      <div class="msg">Coloca um WhatsApp válido com DDD.</div>
+    </div>
+    <button class="btn blue block" type="submit" style="margin-top:24px">Confirmar inscrição</button>
+    <p class="sub" style="font-size:12.5px; text-align:center; margin-top:14px">Grátis. Teu ingresso aparece na aba Ingressos.</p>
+  </form>
+</div>
+
+<div class="sheet" id="sheetPerfil" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h2>Editar perfil</h2>
+  <form id="formPerfil" novalidate>
+    <div class="field">
+      <label for="pNome">Nome</label>
+      <input id="pNome" type="text" autocomplete="name">
+      <div class="msg">Escreve teu nome.</div>
+    </div>
+    <div class="field">
+      <label for="pArroba">Instagram (sem @)</label>
+      <input id="pArroba" type="text" autocomplete="off" placeholder="seu.usuario">
+    </div>
+    <div class="field">
+      <label for="pCidade">Cidade</label>
+      <input id="pCidade" type="text" autocomplete="address-level2" placeholder="Recife, PE">
+    </div>
+    <button class="btn blue block" type="submit" style="margin-top:24px">Salvar</button>
+  </form>
+</div>
+
+<div class="sheet" id="sheetSobre" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h2>Sobre a Elos</h2>
+  <p class="desc">A Elos Community nasceu em Recife pra conectar quem quer aprender e criar com tecnologia e inteligência artificial, sem precisar sair do bairro pra isso.</p>
+  <p class="desc">A gente faz meetups, workshops práticos e o projeto Elos nas Escolas, levando palestras gratuitas de programação e IA pra escolas e comunidades.</p>
+  <p class="desc">Fundada por Rick, desenvolvedor recifense. Comunidade feita por quem é daqui, pra quem é daqui.</p>
+  <button class="btn blue block" onclick="compartilharApp()" style="margin-top:22px">Convidar amigos</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-  function go(t){
-    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-    const el = document.getElementById('s-'+t);
-    void el.offsetWidth;
-    el.classList.add('active');
-    document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.t===t));
-    window.scrollTo(0,0);
-  }
-  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
-    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
-    c.classList.add('on');
-  });
+/**
+ * Minified by jsDelivr using Terser v5.37.0.
+ * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
 </script>
 <script>
+  const EVENTOS = [
+    {
+      id: 'meetup-1', tipo: 'meetup', tag: 'Meetup',
+      titulo: 'Meetup Elos #1: IA na prática pra quem tá começando',
+      desc: 'O primeiro encontro da Elos. Como usar inteligência artificial pra criar, trabalhar e tirar ideia do papel, com exemplos ao vivo e espaço pra perguntas. Feito pra quem nunca programou e pra quem já cria com IA.',
+      data: 'Data em breve', dia: '✦', mes: 'em breve',
+      local: 'Recife, PE (local a confirmar)', preco: 'Grátis',
+      pill: ['free', 'Grátis · inscrições abertas'], inscricao: true
+    },
+    {
+      id: 'escolas', tipo: 'escola', tag: 'Projeto social',
+      titulo: 'Elos nas Escolas: programação e IA',
+      desc: 'Palestras gratuitas em escolas e bairros de Recife sobre programação, inteligência artificial e carreiras em tecnologia. Estamos buscando a primeira escola parceira. Conhece uma escola? Fala com a gente pelo Instagram @eloscommunity.',
+      data: 'Em breve', dia: '✦', mes: 'em breve',
+      local: 'Escolas parceiras · Recife, PE', preco: 'Grátis',
+      pill: ['school', 'Projeto social · grátis'], inscricao: false
+    },
+    {
+      id: 'workshop-app', tipo: 'workshop', tag: 'Workshop',
+      titulo: 'Workshop: crie seu primeiro app com IA',
+      desc: 'Mão na massa: sair do zero e publicar um app de verdade usando inteligência artificial, em uma manhã. Turma pequena, acompanhamento de perto. Inscrições abrem depois do Meetup #1.',
+      data: 'Em breve', dia: '✦', mes: 'em breve',
+      local: 'Recife, PE', preco: 'A definir (meia-entrada garantida)',
+      pill: ['paid', 'Inscrições em breve'], inscricao: false
+    },
+    {
+      id: 'meetup-2', tipo: 'meetup', tag: 'Meetup',
+      titulo: 'Meetup Elos #2: tendências de IA e carreiras em tech',
+      desc: 'O que tá mudando com a IA, quais profissões estão nascendo e como se preparar morando em Recife. Data anunciada depois do primeiro meetup.',
+      data: 'Em breve', dia: '✦', mes: 'em breve',
+      local: 'Recife, PE', preco: 'Grátis',
+      pill: ['free', 'Grátis · em breve'], inscricao: false
+    }
+  ];
+
+  const $ = (s) => document.querySelector(s);
+  const store = {
+    get(k, fallback) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fallback; } catch { return fallback; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  function go(t) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById('s-' + t);
+    void el.offsetWidth;
+    el.classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    window.scrollTo(0, 0);
+    if (t === 'ingressos') renderIngressos();
+    if (t === 'conta') renderConta();
+  }
+
+  function cardEvento(ev) {
+    return '<button class="card event" onclick="abrirEvento(\'' + ev.id + '\')">' +
+      '<div class="datebox"><b>' + ev.dia + '</b><span>' + ev.mes + '</span></div>' +
+      '<div><h4>' + ev.titulo + '</h4>' +
+      '<p class="where">' + ev.data + '<br>' + ev.local + '</p>' +
+      '<span class="pill ' + ev.pill[0] + '">' + ev.pill[1] + '</span></div></button>';
+  }
+  function renderEventos(filtro) {
+    filtro = filtro || 'todos';
+    const lista = EVENTOS.filter(e => filtro === 'todos' || e.tipo === filtro);
+    $('#listaEventos').innerHTML = lista.length
+      ? lista.map(cardEvento).join('')
+      : '<div class="card empty"><b>Nada por aqui ainda</b>Novos eventos aparecem aqui.</div>';
+  }
+  $('#chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    chip.classList.add('on');
+    renderEventos(chip.dataset.f);
+  });
+  $('#inicioEventos').innerHTML = EVENTOS.slice(0, 2).map(cardEvento).join('');
+  renderEventos();
+
+  let eventoAtual = null;
+  function abrirFolha(id) {
+    fecharFolhas(true);
+    $('#scrim').classList.add('open');
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function fecharFolhas(manterScrim) {
+    document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+    if (!manterScrim) {
+      $('#scrim').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharFolhas(); });
+
+  function inscritoEm(eventoId) {
+    return store.get('elos:ingressos', []).some(i => i.eventoId === eventoId);
+  }
+  function abrirEvento(id) {
+    eventoAtual = EVENTOS.find(e => e.id === id);
+    if (!eventoAtual) return;
+    $('#evTag').textContent = eventoAtual.tag;
+    $('#evTitulo').textContent = eventoAtual.titulo;
+    $('#evDesc').textContent = eventoAtual.desc;
+    $('#evData').textContent = eventoAtual.data;
+    $('#evLocal').textContent = eventoAtual.local;
+    $('#evPreco').textContent = eventoAtual.preco;
+    const btn = $('#evBotao');
+    if (inscritoEm(id)) {
+      btn.textContent = 'Ver meu ingresso';
+      btn.onclick = () => { fecharFolhas(); go('ingressos'); };
+    } else if (eventoAtual.inscricao) {
+      btn.textContent = 'Inscrever-se grátis';
+      btn.onclick = abrirInscricao;
+    } else {
+      btn.textContent = 'Avisar-me quando abrir';
+      btn.onclick = abrirInscricao;
+    }
+    $('#evCompartilhar').onclick = () => compartilhar(eventoAtual.titulo, 'Vem pra Elos Community, comunidade de tecnologia do Recife:');
+    abrirFolha('sheetEvento');
+  }
+
+  function abrirInscricao() {
+    const perfil = store.get('elos:perfil', null);
+    if (perfil) {
+      $('#fNome').value = perfil.nome || '';
+      $('#fEmail').value = perfil.email || '';
+      $('#fWhats').value = perfil.whats || '';
+    }
+    $('#insTitulo').textContent = eventoAtual.inscricao ? 'Inscrição' : 'Quero ser avisado';
+    $('#insDesc').textContent = eventoAtual.titulo + ' · ' + eventoAtual.data + ' · ' + eventoAtual.local;
+    abrirFolha('sheetInscricao');
+  }
+  function validar(input, ok) {
+    input.classList.toggle('erro', !ok);
+    return ok;
+  }
+  $('#formInscricao').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = $('#fNome').value.trim();
+    const email = $('#fEmail').value.trim();
+    const whats = $('#fWhats').value.replace(/\D/g, '');
+    const okNome = validar($('#fNome'), nome.length >= 2);
+    const okEmail = validar($('#fEmail'), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+    const okWhats = validar($('#fWhats'), whats.length >= 10 && whats.length <= 13);
+    if (!okNome || !okEmail || !okWhats) return;
+
+    const perfil = store.get('elos:perfil', {});
+    store.set('elos:perfil', Object.assign({}, perfil, { nome, email, whats }));
+
+    const ingressos = store.get('elos:ingressos', []);
+    if (!ingressos.some(i => i.eventoId === eventoAtual.id)) {
+      const codigo = 'ELOS-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      ingressos.push({
+        eventoId: eventoAtual.id, titulo: eventoAtual.titulo,
+        data: eventoAtual.data, local: eventoAtual.local,
+        nome, email, codigo, criadoEm: new Date().toISOString()
+      });
+      store.set('elos:ingressos', ingressos);
+    }
+    fecharFolhas();
+    renderPerfil();
+    toast(eventoAtual.inscricao ? 'Inscrição confirmada. Teu ingresso tá aqui 👇' : 'Pronto! A gente te avisa quando abrir.');
+    go('ingressos');
+  });
+
+  function renderIngressos() {
+    const ingressos = store.get('elos:ingressos', []);
+    const lista = $('#listaIngressos');
+    if (!ingressos.length) {
+      lista.innerHTML = '<div class="card empty"><b>Nenhum ingresso ainda</b>' +
+        'Te inscreve num evento e o ingresso com QR aparece aqui.' +
+        '<br><button class="btn blue" onclick="go(\'eventos\')">Ver eventos</button></div>';
+      return;
+    }
+    lista.innerHTML = ingressos.map((i, idx) =>
+      '<div class="ticket"><span class="tag">Confirmado</span>' +
+      '<h3>' + i.titulo + '</h3>' +
+      '<p>' + i.data + '<br>' + i.local + '<br>' + i.nome + ' · entrada gratuita</p>' +
+      '<div class="dash"></div><div class="qr" id="qr-' + idx + '"></div>' +
+      '<div class="code">' + i.codigo + '</div>' +
+      '<button class="cancel" onclick="cancelarInscricao(' + idx + ')">Cancelar inscrição</button></div>'
+    ).join('');
+    ingressos.forEach((i, idx) => {
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData('ELOS|' + i.eventoId + '|' + i.codigo + '|' + i.nome);
+        qr.make();
+        document.getElementById('qr-' + idx).innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+      } catch (err) {
+        document.getElementById('qr-' + idx).innerHTML = '<b style="color:#0a0a14">' + i.codigo + '</b>';
+      }
+    });
+  }
+  function cancelarInscricao(idx) {
+    const ingressos = store.get('elos:ingressos', []);
+    ingressos.splice(idx, 1);
+    store.set('elos:ingressos', ingressos);
+    renderIngressos();
+    toast('Inscrição cancelada.');
+  }
+
+  function renderPerfil() {
+    const p = store.get('elos:perfil', null);
+    const nome = (p && p.nome) || 'Rick';
+    const primeiro = nome.split(' ')[0];
+    $('#saudacao').textContent = 'Fala, ' + primeiro;
+    $('#headerAvatar').textContent = primeiro[0].toUpperCase();
+    $('#contaAvatar').textContent = primeiro[0].toUpperCase();
+    $('#contaNome').textContent = nome;
+    const arroba = (p && p.arroba) ? '@' + p.arroba.replace(/^@/, '') : '@rickzinxx.dev';
+    const cidade = (p && p.cidade) || 'Recife, PE';
+    $('#contaSub').textContent = arroba + ' · ' + cidade;
+  }
+  function renderConta() {
+    renderPerfil();
+    $('#statIngressos').textContent = store.get('elos:ingressos', []).length;
+    $('#statEventos').textContent = EVENTOS.length;
+  }
+  function abrirPerfil() {
+    const p = store.get('elos:perfil', {});
+    $('#pNome').value = p.nome || 'Rick';
+    $('#pArroba').value = (p.arroba || 'rickzinxx.dev').replace(/^@/, '');
+    $('#pCidade').value = p.cidade || 'Recife, PE';
+    abrirFolha('sheetPerfil');
+  }
+  $('#formPerfil').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = $('#pNome').value.trim();
+    if (!validar($('#pNome'), nome.length >= 2)) return;
+    const p = store.get('elos:perfil', {});
+    store.set('elos:perfil', Object.assign({}, p, {
+      nome, arroba: $('#pArroba').value.trim(), cidade: $('#pCidade').value.trim()
+    }));
+    fecharFolhas();
+    renderConta();
+    toast('Perfil salvo.');
+  });
+  function abrirSobre() { abrirFolha('sheetSobre'); }
+
+  async function compartilhar(titulo, texto) {
+    const url = location.href.split('#')[0];
+    try {
+      if (navigator.share) { await navigator.share({ title: titulo, text: texto, url }); return; }
+      throw new Error('sem share');
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      try { await navigator.clipboard.writeText(url); toast('Link copiado. Cola onde quiser.'); }
+      catch (e2) { toast(url); }
+    }
+  }
+  function compartilharApp() {
+    fecharFolhas();
+    compartilhar('Elos Community — Recife', 'Conhece a Elos Community, comunidade de tecnologia do Recife:');
+  }
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  renderPerfil();
+  renderIngressos();
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
   }
